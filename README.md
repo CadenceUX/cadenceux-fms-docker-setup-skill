@@ -8,6 +8,8 @@ first written, a second independent install run (v1.1), and a real in-place upgr
 
 Built and maintained by [Darrin Southern](https://www.linkedin.com/in/darrin-southern/) from [CadenceUX](https://cadenceux.com.au).
 
+**Learn more:** the post [FileMaker Server via Linux Docker](https://www.cadenceux.com.au/post/claris-filemaker-server-via-linux-docker), and [Lesson 02: FileMaker Reference Skills and Workflow Skills](https://www.cadenceux.com.au/academy/filemaker-reference-workflow-skills) in the free Train Your FileMaker AI Agent class.
+
 ## What it does
 
 When this skill is active, Claude will:
