@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.6.4] — 2026-12-04
+
+FileMaker Server 26.1.1 and Claris ADK 0.18.0. No runbook step changes: 26.1.1 hasn't been run
+with it yet.
+
+### Changed
+
+- "Verified environment" says 26.1.1 hasn't been run with this runbook, why it matters (ADK's
+  minimum for hosted files), and what Claris's 26.1.1 notes change here: non-root and
+  unprivileged ports (kept as a separate change), Nginx reverting to Ubuntu's, the fmshelper and
+  swap fixes, certificate import without a restart, Let's Encrypt DNS validation, and the
+  FileMaker developer tool's `-pf` known issue (`-plugin_folder`).
+- The skill update self-check skips when `fmp-dev-orchestrator` 4.0+ is installed (its stack
+  check covers every CadenceUX skill); `cadenceux-dx` is retired.
+
 ## [1.6.3] — 2026-11-19
 
 `cadenceux-dx` replaces the retired `fmp-dev-orchestrator`, and Claris's public FileMaker

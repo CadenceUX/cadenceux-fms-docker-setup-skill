@@ -19,7 +19,7 @@ compatibility: >-
   linked FileMaker Server Linux download.
 metadata:
   author: Darrin Southern, CadenceUX
-  version: "1.6.3"
+  version: "1.6.4"
 ---
 
 # FileMaker Server on Docker — Setup
@@ -46,6 +46,26 @@ approach should generalise to Intel Macs and native Linux Docker hosts (the cont
 architecture-neutral once you match the right FMS package to `uname -m`), but only the
 arm64/macOS path has been run. Flag it to the developer if the host differs, rather than
 assuming identical behaviour.
+
+**FileMaker Server 26.1.1 (December 2026) has not been run with this runbook yet**, fresh or as
+an upgrade from 26.0.3. It matters: files hosted for Claris's Agentic Development Kit (ADK) need
+26.1.1 or later. Say so before installing or upgrading to it, and plan it with the developer as
+an untested path (snapshot and volume backup first, as for any upgrade). What Claris's 26.1.1
+release notes change for this setup:
+
+- **Non-root and unprivileged ports:** FMS in Docker can now listen on unprivileged ports and run
+  as a non-root user. This runbook still uses `--privileged` and root, as verified; don't switch
+  a working container to non-root as part of an upgrade. Offer it as a separate, tested change.
+- **Nginx:** when the installer removes Claris's Nginx package source it now reverts to Ubuntu's
+  `nginx`, the path Step 6 already recommends on 26.0.3+.
+- **Linux fixes:** `apt-get` upgrades no longer restart `fmshelper`, and swap no longer grows
+  after each restart.
+- **Certificates:** an SSL certificate imports without a restart (except the first move from the
+  self-signed certificate), and Let's Encrypt can validate by DNS, with no port 80.
+- **FileMaker developer tool known issue:** `-pf` now means password file. Scripts that used
+  `-pf` for the plug-in folder (with `--saveAsXML` or `--recover`) must use `-plugin_folder`.
+- Components: Tomcat 10.1.61, Node.js 22.23.4, OpenSSL 3.5.8. For what that fixes, use
+  `cadenceux-fms-security`.
 
 ## Two conventions used in every command below
 
@@ -438,13 +458,13 @@ recovery steps, and the `/etc/hosts` trailing-newline trap.
 
 Once per session, on the first request this skill handles: fetch
 `https://github.com/CadenceUX/cadenceux-fms-docker-setup-skill/raw/main/VERSION` and compare it with this skill's version
-(1.6.3). If newer, start the answer with:
+(1.6.4). If newer, start the answer with:
 
 > ⚠️ **Skill update available:** this skill is v[installed]; v[latest] is at
 > https://github.com/CadenceUX/cadenceux-fms-docker-setup-skill/releases
 
 Skip silently if the fetch fails. If the skill was installed as a plugin, suggest
-`claude plugin update` (or the Plugins page on claude.ai) instead. If `cadenceux-dx` is installed, skip this check: its stack check covers every CadenceUX skill, plus Claris ADK,
+`claude plugin update` (or the Plugins page on claude.ai) instead. If `fmp-dev-orchestrator` (4.0 or later) or the retired `cadenceux-dx` is installed, skip this check: its stack check covers every CadenceUX skill, plus Claris ADK,
 FileMaker Pro and the ADK project.
 
 ## Relationship to other skills
